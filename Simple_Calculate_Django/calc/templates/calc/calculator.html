@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        input, select, button { margin: 8px 0; width: 100%; padding: 8px; }
+        .result { margin-top: 16px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Simple Calculator</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="number" name="num1" step="any" placeholder="First Number" required>
+            <input type="number" name="num2" step="any" placeholder="Second Number" required>
+            <select name="operation" required>
+                <option value="add">Add (+)</option>
+                <option value="subtract">Subtract (-)</option>
+                <option value="multiply">Multiply (×)</option>
+                <option value="divide">Divide (÷)</option>
+            </select>
+            <button type="submit">Calculate</button>
+        </form>
+        {% if result is not None %}
+            <div class="result">Result: {{ result }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
